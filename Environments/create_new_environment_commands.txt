@@ -1,0 +1,65 @@
+# NLP Environment Setup (Windows)
+
+Command line code to execute in the Anaconda Prompt (PC)
+conda is used only to create/activate environments; pip installs the packages.
+
+
+## 1. nlp_basics environment
+
+#### view, create and switch environments
+conda env list
+conda create --name nlp_basics python=3.12 pip -y
+conda env list
+conda activate nlp_basics
+
+#### install and view packages
+python -m pip install --upgrade pip
+python -m pip install jupyter notebook pandas matplotlib scikit-learn spacy
+python -m pip list
+
+#### additional spacy download
+python -m spacy download en_core_web_sm
+
+
+## 2. nlp_machine_learning environment
+
+#### view, create and switch environments
+conda env list
+conda create --name nlp_machine_learning python=3.12 pip -y
+conda env list
+conda activate nlp_machine_learning
+
+#### install and view packages
+python -m pip install --upgrade pip
+python -m pip install jupyter notebook pandas matplotlib scikit-learn spacy openpyxl numpy vaderSentiment
+python -m pip list
+
+#### additional spacy download
+python -m spacy download en_core_web_sm
+
+
+## 3. nlp_transformers environment
+
+#### view, create and switch environments
+conda env list
+conda create --name nlp_transformers python=3.12 pip -y
+conda env list
+conda activate nlp_transformers
+
+#### install and view packages
+python -m pip install --upgrade pip
+python -m pip install jupyter notebook pandas numpy scikit-learn openpyxl transformers torch
+python -m pip list
+
+#### PyTorch note (Windows)
+# "torch" above installs the CPU-only build.
+# If you have an NVIDIA GPU: run nvidia-smi to confirm it is detected, then
+# remove "torch" from the install line above and instead run the exact command
+# from https://pytorch.org (choose Pip, Windows, and your CUDA version).
+# Verify with:
+python -c "import torch; print(torch.cuda.is_available())"
+
+
+## Troubleshooting
+# "Microsoft Visual C++ 14.0 required": a package had no prebuilt wheel for your
+# Python version. Use python=3.11 in the conda create line instead.
